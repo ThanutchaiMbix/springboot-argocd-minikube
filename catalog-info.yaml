@@ -1,0 +1,37 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: springboot-argocd-minikube
+  description: This is a sample Spring Boot application created by Backstage Software Template
+  annotations:
+    vault.io/secrets-path: backstage
+    github.com/project-slug: /springboot-argocd-minikube
+    argocd/app-name: springboot-argocd-minikube
+    backstage.io/techdocs-ref: dir:.
+    backstage.io/kubernetes-id: springboot-argocd-minikube
+    backstage.io/kubernetes-label-selector: 'app=springboot-argocd-minikube'
+  tags:
+    - spring-boot
+    - java
+    - maven
+    - kubernetes
+    - argocd
+    - vault
+spec:
+  type: service
+  lifecycle: experimental
+  owner: user:guest
+  providesApis:
+    - demo-api
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: demo-api
+  description: The demo API
+spec:
+  type: openapi
+  lifecycle: experimental
+  owner: user:guest
+  definition:
+    $text: ./swagger/swagger.yaml

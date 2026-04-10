@@ -1,0 +1,19 @@
+app:
+  name: springboot-argocd-minikube
+  description: This is a sample Spring Boot application created by Backstage Software Template
+  package: 
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  health:
+    livenessState:
+      enabled: true
+    readinessState:
+      enabled: true
